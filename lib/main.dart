@@ -1,10 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_01/list_page.dart';
 import 'package:flutter_01/provider_data.dart';
 import 'package:provider/provider.dart';
 
+import 'list_map_provider.dart';
+
 void main() {
   runApp(
-    ChangeNotifierProvider(create: (_) => CounterProvider(), child: MyApp()),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => CounterProvider()),
+        ChangeNotifierProvider(create: (_) => ListMapProvider()),
+      ],
+      child: MyApp(),
+    ),
   );
 }
 
@@ -13,7 +22,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: Home());
+    return MaterialApp(home: ListPage());
   }
 }
 
